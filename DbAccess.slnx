@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="DbAccess.Abstractions/DbAccess.Abstractions.csproj" />
+  <Project Path="DbAccess.Core/DbAccess.Core.csproj" />
+  <Project Path="DbAccess.Dapper/DbAccess.Dapper.csproj" />
+  <Project Path="DbAccess.EntityFramework/DbAccess.EntityFramework.csproj" />
+  <Project Path="DbAccess.PostgreSql/DbAccess.PostgreSql.csproj" />
+  <Project Path="DbAccess.SqlServer/DbAccess.SqlServer.csproj" />
+  <Project Path="DbAccess.Tests/DbAccess.Tests.csproj" />
+  <Project Path="DemoApp/DemoApp.csproj" />
+  <Project Path="DemoPostgresWpf/DemoPostgresWpf.csproj" />
+</Solution>

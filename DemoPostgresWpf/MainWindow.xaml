@@ -1,0 +1,54 @@
+﻿<Window x:Class="DemoPostgresWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DemoPostgresWpf"
+        mc:Ignorable="d"
+        Title="WPF &amp; PostgreSQL Custom ORM" Height="500" Width="750" WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Thao tác dữ liệu" Padding="10" Grid.Row="0" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Tên SP:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtName" Width="120" Height="25" Margin="0,0,10,0"/>
+
+                <TextBlock Text="Giá:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtPrice" Width="70" Height="25" Margin="0,0,15,0"/>
+
+                <Button Content="Thêm 1 dòng" Width="90" Height="25" Click="BtnAdd_Click" Margin="0,0,10,0" Background="#4CAF50" Foreground="White"/>
+                <Button Content="Bulk Insert (100 dòng)" Width="140" Height="25" Click="BtnBulkInsert_Click" Background="#2196F3" Foreground="White"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Bộ lọc &amp; Phân trang (PostgreSQL Dialect)" Padding="10" Grid.Row="1" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Giá >=" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtMinPrice" Width="60" Height="25" Text="0" Margin="0,0,15,0"/>
+
+                <TextBlock Text="Bỏ qua (Offset):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtSkip" Width="40" Height="25" Text="0" Margin="0,0,10,0"/>
+
+                <TextBlock Text="Lấy (Limit):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtTake" Width="40" Height="25" Text="20" Margin="0,0,15,0"/>
+
+                <Button Content="Tải dữ liệu" Width="80" Height="25" Click="BtnLoad_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <DataGrid x:Name="DataGridProducts" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Tên sản phẩm" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Giá" Binding="{Binding Price, StringFormat={}{0:C}}" Width="80"/>
+                <DataGridTextColumn Header="Người tạo" Binding="{Binding CreatedBy}" Width="120"/>
+                <DataGridTextColumn Header="Ngày tạo" Binding="{Binding CreatedAt, StringFormat={}{0:HH:mm:ss dd/MM}}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
